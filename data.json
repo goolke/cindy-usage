@@ -1,0 +1,272 @@
+{
+ "updatedAt": 1798626941714,
+ "lastDay": "2026-12-29",
+ "partial": false,
+ "totals": {
+  "total": 5107455219,
+  "input": 66440684,
+  "output": 25748010,
+  "cacheRead": 4933959445,
+  "cacheWrite": 81307080
+ },
+ "days": [
+  {
+   "day": "2026-11-30",
+   "GPT": 14841588,
+   "DeepSeek": 41083627
+  },
+  {
+   "day": "2026-12-01",
+   "GPT": 11126575,
+   "Claude": 102695273,
+   "DeepSeek": 113300074
+  },
+  {
+   "day": "2026-12-02",
+   "GPT": 37767363,
+   "Claude": 162220318,
+   "DeepSeek": 25924268
+  },
+  {
+   "day": "2026-12-03",
+   "Claude": 67898190,
+   "GPT": 480440,
+   "DeepSeek": 29713969
+  },
+  {
+   "day": "2026-12-04",
+   "GPT": 16692707,
+   "Claude": 22290149,
+   "DeepSeek": 32643541
+  },
+  {
+   "day": "2026-12-05",
+   "GPT": 4214808,
+   "Claude": 18103131,
+   "DeepSeek": 96895450
+  },
+  {
+   "day": "2026-12-06",
+   "Claude": 48216314,
+   "DeepSeek": 33572206,
+   "GPT": 7209649
+  },
+  {
+   "day": "2026-12-07",
+   "GPT": 10352145,
+   "Claude": 15759964,
+   "DeepSeek": 41877815
+  },
+  {
+   "day": "2026-12-08",
+   "GPT": 10930956,
+   "Claude": 28650209,
+   "DeepSeek": 73635191
+  },
+  {
+   "day": "2026-12-09",
+   "DeepSeek": 40995057,
+   "Claude": 9809256,
+   "GPT": 53533290
+  },
+  {
+   "day": "2026-12-10",
+   "DeepSeek": 34168180,
+   "Claude": 62855533,
+   "GPT": 28902093
+  },
+  {
+   "day": "2026-12-11",
+   "DeepSeek": 61411406,
+   "Claude": 77399714,
+   "GPT": 2963131
+  },
+  {
+   "day": "2026-12-12",
+   "DeepSeek": 64110995,
+   "Claude": 34300053,
+   "GPT": 408720
+  },
+  {
+   "day": "2026-12-13",
+   "DeepSeek": 71290745,
+   "Claude": 36134222,
+   "GPT": 4262689
+  },
+  {
+   "day": "2026-12-14",
+   "DeepSeek": 63822070,
+   "Claude": 18083229,
+   "GPT": 4988661
+  },
+  {
+   "day": "2026-12-15",
+   "DeepSeek": 127904362,
+   "Claude": 47301554,
+   "GPT": 20972877
+  },
+  {
+   "day": "2026-12-16",
+   "DeepSeek": 27380207,
+   "Claude": 71328373,
+   "GPT": 4404664
+  },
+  {
+   "day": "2026-12-17",
+   "DeepSeek": 33432144,
+   "Claude": 71905904,
+   "GPT": 27899132
+  },
+  {
+   "day": "2026-12-18",
+   "DeepSeek": 55511900,
+   "Claude": 574570261,
+   "GPT": 35349944
+  },
+  {
+   "day": "2026-12-19",
+   "DeepSeek": 28878188,
+   "Claude": 445886400,
+   "GPT": 192786050
+  },
+  {
+   "day": "2026-12-20",
+   "DeepSeek": 40674798,
+   "Claude": 16384468,
+   "GPT": 19186685
+  },
+  {
+   "day": "2026-12-21",
+   "DeepSeek": 19628093,
+   "Claude": 117491553,
+   "GPT": 13111564
+  },
+  {
+   "day": "2026-12-22",
+   "DeepSeek": 27999998,
+   "Claude": 185182501,
+   "GPT": 21208960
+  },
+  {
+   "day": "2026-12-23",
+   "DeepSeek": 16947704,
+   "Claude": 219258290,
+   "GPT": 13212484
+  },
+  {
+   "day": "2026-12-24",
+   "DeepSeek": 24420546,
+   "Claude": 206270939,
+   "GPT": 3547721
+  },
+  {
+   "day": "2026-12-25",
+   "DeepSeek": 32510027,
+   "Claude": 80321553,
+   "GPT": 1593855
+  },
+  {
+   "day": "2026-12-26",
+   "DeepSeek": 33355427,
+   "Claude": 136872222,
+   "GPT": 28000618
+  },
+  {
+   "day": "2026-12-27",
+   "DeepSeek": 28310171,
+   "Claude": 41361643,
+   "GPT": 18566961
+  },
+  {
+   "day": "2026-12-28",
+   "DeepSeek": 30985927,
+   "Claude": 25844718,
+   "GPT": 21560033
+  },
+  {
+   "day": "2026-12-29",
+   "DeepSeek": 33371473,
+   "Claude": 120778817,
+   "GPT": 26448546
+  }
+ ],
+ "models": [
+  {
+   "name": "Claude Opus 5.5",
+   "family": "Claude",
+   "tokens": 2684851770
+  },
+  {
+   "name": "DeepSeek V4.1 Flash",
+   "family": "DeepSeek",
+   "tokens": 1188691223
+  },
+  {
+   "name": "GPT-6.2 Sol",
+   "family": "GPT",
+   "tokens": 337689661
+  },
+  {
+   "name": "Claude Sonnet 5.5",
+   "family": "Claude",
+   "tokens": 235603882
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "family": "GPT",
+   "tokens": 217693195
+  },
+  {
+   "name": "DeepSeek Flash",
+   "family": "DeepSeek",
+   "tokens": 192173687
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "family": "Claude",
+   "tokens": 140825380
+  },
+  {
+   "name": "GPT-6.1 Sol",
+   "family": "GPT",
+   "tokens": 100875482
+  },
+  {
+   "name": "其余 5 个模型",
+   "family": "",
+   "tokens": 9050939
+  }
+ ],
+ "quotas": [
+  {
+   "label": "ChatGPT Plus",
+   "usedPercent": 7,
+   "resetsAt": 1799200206000,
+   "updatedAt": 1798626476071
+  },
+  {
+   "label": "ChatGPT Pro Lite",
+   "usedPercent": 2,
+   "resetsAt": 1799199658000,
+   "updatedAt": 1798626575889
+  },
+  {
+   "label": "Claude Max 5x",
+   "usedPercent": 2,
+   "resetsAt": 1798840800000,
+   "updatedAt": 1798360448485
+  },
+  {
+   "label": "Claude Pro",
+   "usedPercent": 29,
+   "resetsAt": 1798952400000,
+   "updatedAt": 1798626475682
+  },
+  {
+   "label": "Claude Pro",
+   "usedPercent": 6,
+   "resetsAt": 1799125200000,
+   "updatedAt": 1798626457974
+  }
+ ]
+}
