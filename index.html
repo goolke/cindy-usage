@@ -86,7 +86,7 @@ fetch('data.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;retur
  const count={};D.quotas.forEach(q=>count[q.label]=(count[q.label]||0)+1);const seen={};
  for(const q of D.quotas){seen[q.label]=(seen[q.label]||0)+1;const name=q.label+(count[q.label]>1?` #${seen[q.label]}`:''),left=Math.max(0,100-q.usedPercent),done=q.resetsAt<Date.now(),old=D.updatedAt-q.updatedAt>864e5;
   $('quotas').append(done?meter(name,'额度已重置，等待更新',0,COLOR['']):meter(name,`剩余 ${Math.round(left)}%`,left/100,COLOR[q.label.startsWith('Claude')?'Claude':'GPT'],`${when(q.resetsAt)} 重置`+(old?`；额度读数来自 ${when(q.updatedAt)}`:'')))}
- $('foot').append(`用量包含输入、输出和缓存，其中 ${pct(t.cacheRead/t.total)} 是缓存读取。只统计本人在 Cindy 里的使用，每天更新一次。`,...(D.partial?[el('br'),'本次有电脑未连上，最近几天的数字可能偏低。']:[]));
+ $('foot').append(`用量包含输入、输出和缓存，其中 ${pct(t.cacheRead/t.total)} 是缓存读取。只统计本人在 Cindy 里的使用，截至前一天；页面每小时更新一次。`,...(D.partial?[el('br'),'本次有电脑未连上，最近几天的数字可能偏低。']:[]));
 }).catch(()=>{$('sub').textContent='数据加载失败，请稍后刷新。'});
 </script>
 </body></html>
