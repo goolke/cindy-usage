@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>模型用量 · 近 30 天</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1b1b19;--ink2:#5d5c57;--ink3:#85847d;--line:#e6e5e0;--track:#ecebe6;--c1:#2a78d6;--c2:#1baf7a;--c3:#eda100;--c0:#a3a29b}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--card:#1c1c1a;--ink:#f3f2ee;--ink2:#b9b8b0;--ink3:#8d8c85;--line:#30302d;--track:#2b2b28;--c1:#3987e5;--c2:#199e70;--c3:#c98500;--c0:#77766f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 14px}
+.sub{color:var(--ink2);font-size:14px;margin:4px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.hero{font-size:44px;font-weight:650;line-height:1.1;letter-spacing:-.02em}.hero small{font-size:18px;font-weight:500;margin-left:6px;color:var(--ink2);letter-spacing:0}
+.label{font-size:13px;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:19px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#plot{position:relative;touch-action:pan-y}svg{display:block;width:100%}
+svg text{fill:var(--ink3);font-size:11px}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 4px 16px #0002;white-space:nowrap}
+#tip div{display:flex;justify-content:space-between;gap:16px}#tip b{font-weight:600}
+.row{margin-bottom:13px}.row:last-child{margin-bottom:0}
+.rt{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:5px}.rt span:last-child{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;min-width:2px}
+.note{font-size:12px;color:var(--ink3);margin-top:4px}
+details summary{cursor:pointer;font-size:14px;color:var(--ink2)}.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--ink2);font-weight:500}
+footer{font-size:12px;color:var(--ink3);line-height:1.7;padding:4px 2px}
+</style>
+</head>
+<body><main>
+<h1>模型用量</h1><p class="sub" id="sub">正在加载…</p>
+<div id="app" hidden>
+ <section class="card"><div class="label">近 30 天总用量</div><div class="hero" id="hero"></div><div class="stats" id="stats"></div></section>
+ <section class="card"><h2>每日用量</h2><div class="legend" id="legend"></div><div id="plot"><div id="tip" hidden></div></div></section>
+ <section class="card"><h2>各模型用量</h2><div id="models"></div></section>
+ <section class="card" id="qcard"><h2>订阅的每周额度</h2><div id="quotas"></div></section>
+ <section class="card"><details><summary>查看每日数据表</summary><div class="tw"><table id="table"></table></div></details></section>
+ <footer id="foot"></footer>
+</div>
+</main>
+<script>
+const COLOR={Claude:'var(--c1)',GPT:'var(--c2)',DeepSeek:'var(--c3)','其他':'var(--c0)','':'var(--c0)'},FAM=['Claude','GPT','DeepSeek','其他'];
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='style'?e.style.cssText=v:e[a]=v;e.append(...k);return e};
+const parts=n=>n>=1e8?[(n/1e8).toFixed(n>=1e10?1:2),'亿']:n>=1e4?[Math.round(n/1e4).toLocaleString('zh-CN'),'万']:[String(n),''];
+const fmt=n=>parts(n).join(' ').trim();
+const md=k=>{const[,m,d]=k.split('-');return`${+m}月${+d}日`};
+const when=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+const sum=d=>FAM.reduce((s,f)=>s+(d[f]||0),0);
+const pct=x=>x>=.1?(x*100).toFixed(0)+'%':x>=.001?(x*100).toFixed(1)+'%':'<0.1%';
+function chart(D,fams){
+ const box=$('plot'),tip=$('tip'),W=box.clientWidth,H=220,L=44,B=22,T=8,max=Math.max(...D.days.map(sum));
+ const pow=10**Math.floor(Math.log10(max)),step=[.2,.25,.5,1,2,2.5,5].map(s=>s*pow).find(s=>max/s<=4),top=Math.ceil(max/step)*step;
+ const y=v=>T+(H-T-B)*(1-v/top),bw=(W-L)/D.days.length;let s='';
+ for(let v=0;v<=top+1;v+=step)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v?+(v/1e8).toFixed(2)+'亿':0}</text>`;
+ D.days.forEach((d,i)=>{let a=0;const x=L+i*bw+1,w=Math.max(2,bw-2),on=fams.filter(f=>d[f]);
+  on.forEach((f,k)=>{const y1=y(a),y2=y(a+=d[f]),last=k===on.length-1,h=Math.max(.5,y1-y2-(last?0:1)),r=last?Math.min(3,h,w/2):0;
+   s+=`<path data-i="${i}" d="M${x},${y2+h}V${y2+r}Q${x},${y2} ${x+r},${y2}H${x+w-r}Q${x+w},${y2} ${x+w},${y2+r}V${y2+h}Z" style="fill:${COLOR[f]}"/>`});
+  if((D.days.length-1-i)%7===0)s+=`<text x="${i>27?W:x+w/2}" y="${H-5}" text-anchor="${i>27?'end':'middle'}">${d.day.slice(5).replace('-','/')}</text>`});
+ box.querySelector('svg')?.remove();
+ box.insertAdjacentHTML('afterbegin',`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 30 天每日 token 用量堆叠柱状图，数据见下方表格">${s}</svg>`);
+ const paths=[...box.querySelectorAll('path')];
+ const hide=()=>{tip.hidden=true;paths.forEach(p=>p.style.opacity=1)};
+ box.onpointermove=box.onpointerdown=e=>{const X=e.clientX-box.getBoundingClientRect().left,i=Math.floor((X-L)/bw),d=D.days[i];if(!d)return hide();
+  paths.forEach(p=>p.style.opacity=+p.dataset.i===i?1:.35);
+  tip.replaceChildren(el('div',{},el('b',{textContent:md(d.day)}),el('b',{textContent:fmt(sum(d))})),...fams.filter(f=>d[f]).map(f=>el('div',{},el('span',{},el('i',{className:'dot',style:'background:'+COLOR[f]}),f),el('span',{textContent:fmt(d[f])}))));
+  tip.hidden=false;const x=L+(i+.5)*bw,w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,x<W/2?x+12:x-w-12))+'px'};
+ box.onpointerleave=hide;
+}
+function meter(name,right,share,color,note){const r=el('div',{className:'row'},el('div',{className:'rt'},el('span',{textContent:name}),el('span',{textContent:right})),el('div',{className:'bar'},el('i',{style:`width:${share*100}%;background:${color}`})));if(note)r.append(el('div',{className:'note',textContent:note}));return r}
+fetch('data.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+ const t=D.totals,last=D.days[D.days.length-1],fams=FAM.filter(f=>D.days.some(d=>d[f]));
+ $('app').hidden=false;
+ $('sub').textContent=`数据截至 ${md(D.lastDay)} · ${when(D.updatedAt)} 更新（北京时间）`;
+ const[n,u]=parts(t.total);$('hero').append(n,el('small',{textContent:u+' token'}));
+ for(const[l,v]of[['平均每天',fmt(t.total/30)],[md(D.lastDay),fmt(sum(last))],['缓存命中率',pct(t.cacheRead/((t.input+t.cacheRead+t.cacheWrite)||1))]])$('stats').append(el('div',{},el('span',{className:'label',textContent:l}),el('b',{textContent:v})));
+ for(const f of fams)$('legend').append(el('span',{},el('i',{className:'dot',style:'background:'+COLOR[f]}),f));
+ chart(D,fams);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;chart(D,fams)}});
+ const m0=Math.max(...D.models.map(m=>m.tokens));
+ for(const m of D.models)$('models').append(meter(m.name,`${fmt(m.tokens)} · ${pct(m.tokens/t.total)}`,m.tokens/m0,COLOR[m.family]));
+ if(!D.quotas.length)$('qcard').hidden=true;
+ const count={};D.quotas.forEach(q=>count[q.label]=(count[q.label]||0)+1);const seen={};
+ for(const q of D.quotas){seen[q.label]=(seen[q.label]||0)+1;const name=q.label+(count[q.label]>1?` #${seen[q.label]}`:''),left=Math.max(0,100-q.usedPercent),done=q.resetsAt<Date.now(),old=D.updatedAt-q.updatedAt>864e5;
+  $('quotas').append(done?meter(name,'额度已重置，等待更新',0,COLOR['']):meter(name,`剩余 ${Math.round(left)}%`,left/100,COLOR[q.label.startsWith('Claude')?'Claude':'GPT'],`${when(q.resetsAt)} 重置`+(old?`；额度读数来自 ${when(q.updatedAt)}`:'')))}
+ $('table').append(el('tr',{},...['日期',...fams,'合计'].map(x=>el('th',{textContent:x}))),...[...D.days].reverse().map(d=>el('tr',{},...[md(d.day),...fams.map(f=>d[f]?fmt(d[f]):'–'),fmt(sum(d))].map(x=>el('td',{textContent:x})))));
+ $('foot').append(`用量包含输入、输出和缓存，其中 ${pct(t.cacheRead/t.total)} 是缓存读取。只统计本人在 Cindy 里的使用，每天更新一次。`,...(D.partial?[el('br'),'本次有电脑未连上，最近几天的数字可能偏低。']:[]));
+}).catch(()=>{$('sub').textContent='数据加载失败，请稍后刷新。'});
+</script>
+</body></html>
