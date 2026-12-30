@@ -29,9 +29,6 @@ svg text{fill:var(--ink3);font-size:11px}
 .rt{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:5px}.rt span:last-child{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;min-width:2px}
 .note{font-size:12px;color:var(--ink3);margin-top:4px}
-details summary{cursor:pointer;font-size:14px;color:var(--ink2)}.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--ink2);font-weight:500}
 footer{font-size:12px;color:var(--ink3);line-height:1.7;padding:4px 2px}
 </style>
 </head>
@@ -42,7 +39,6 @@ footer{font-size:12px;color:var(--ink3);line-height:1.7;padding:4px 2px}
  <section class="card"><h2>每日用量</h2><div class="legend" id="legend"></div><div id="plot"><div id="tip" hidden></div></div></section>
  <section class="card"><h2>各模型用量</h2><div id="models"></div></section>
  <section class="card" id="qcard"><h2>订阅的每周额度</h2><div id="quotas"></div></section>
- <section class="card"><details><summary>查看每日数据表</summary><div class="tw"><table id="table"></table></div></details></section>
  <footer id="foot"></footer>
 </div>
 </main>
@@ -66,7 +62,7 @@ function chart(D,fams){
    s+=`<path data-i="${i}" d="M${x},${y2+h}V${y2+r}Q${x},${y2} ${x+r},${y2}H${x+w-r}Q${x+w},${y2} ${x+w},${y2+r}V${y2+h}Z" style="fill:${COLOR[f]}"/>`});
   if((D.days.length-1-i)%7===0)s+=`<text x="${i>27?W:x+w/2}" y="${H-5}" text-anchor="${i>27?'end':'middle'}">${d.day.slice(5).replace('-','/')}</text>`});
  box.querySelector('svg')?.remove();
- box.insertAdjacentHTML('afterbegin',`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 30 天每日 token 用量堆叠柱状图，数据见下方表格">${s}</svg>`);
+ box.insertAdjacentHTML('afterbegin',`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 30 天每日 token 用量堆叠柱状图，点按柱子可看当天数值">${s}</svg>`);
  const paths=[...box.querySelectorAll('path')];
  const hide=()=>{tip.hidden=true;paths.forEach(p=>p.style.opacity=1)};
  box.onpointermove=box.onpointerdown=e=>{const X=e.clientX-box.getBoundingClientRect().left,i=Math.floor((X-L)/bw),d=D.days[i];if(!d)return hide();
@@ -90,7 +86,6 @@ fetch('data.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;retur
  const count={};D.quotas.forEach(q=>count[q.label]=(count[q.label]||0)+1);const seen={};
  for(const q of D.quotas){seen[q.label]=(seen[q.label]||0)+1;const name=q.label+(count[q.label]>1?` #${seen[q.label]}`:''),left=Math.max(0,100-q.usedPercent),done=q.resetsAt<Date.now(),old=D.updatedAt-q.updatedAt>864e5;
   $('quotas').append(done?meter(name,'额度已重置，等待更新',0,COLOR['']):meter(name,`剩余 ${Math.round(left)}%`,left/100,COLOR[q.label.startsWith('Claude')?'Claude':'GPT'],`${when(q.resetsAt)} 重置`+(old?`；额度读数来自 ${when(q.updatedAt)}`:'')))}
- $('table').append(el('tr',{},...['日期',...fams,'合计'].map(x=>el('th',{textContent:x}))),...[...D.days].reverse().map(d=>el('tr',{},...[md(d.day),...fams.map(f=>d[f]?fmt(d[f]):'–'),fmt(sum(d))].map(x=>el('td',{textContent:x})))));
  $('foot').append(`用量包含输入、输出和缓存，其中 ${pct(t.cacheRead/t.total)} 是缓存读取。只统计本人在 Cindy 里的使用，每天更新一次。`,...(D.partial?[el('br'),'本次有电脑未连上，最近几天的数字可能偏低。']:[]));
 }).catch(()=>{$('sub').textContent='数据加载失败，请稍后刷新。'});
 </script>
