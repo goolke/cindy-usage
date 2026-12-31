@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798730422993,
+ "updatedAt": 1798734020542,
  "lastDay": "2026-12-30",
  "partial": false,
  "totals": {
@@ -243,13 +243,13 @@
    "label": "ChatGPT Plus",
    "usedPercent": 13,
    "resetsAt": 1799200206000,
-   "updatedAt": 1798730324326
+   "updatedAt": 1798733825206
   },
   {
    "label": "ChatGPT Pro Lite",
-   "usedPercent": 45,
+   "usedPercent": 46,
    "resetsAt": 1799199658000,
-   "updatedAt": 1798730325323
+   "updatedAt": 1798734010144
   },
   {
    "label": "Claude Max 5x",
@@ -261,13 +261,13 @@
    "label": "Claude Pro",
    "usedPercent": 49,
    "resetsAt": 1798952400000,
-   "updatedAt": 1798730419337
+   "updatedAt": 1798733825346
   },
   {
    "label": "Claude Pro",
    "usedPercent": 15,
    "resetsAt": 1799125200000,
-   "updatedAt": 1798730376824
+   "updatedAt": 1798733857051
   }
  ]
 }
