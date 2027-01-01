@@ -1,21 +1,15 @@
 {
- "updatedAt": 1798759222070,
- "lastDay": "2026-12-30",
+ "updatedAt": 1798762822044,
+ "lastDay": "2026-12-31",
  "partial": false,
  "totals": {
-  "total": 5219329128,
-  "input": 67174734,
-  "output": 26448175,
-  "cacheRead": 5040562640,
-  "cacheWrite": 85143579
+  "total": 5151035531,
+  "input": 65569812,
+  "output": 26589032,
+  "cacheRead": 4969005150,
+  "cacheWrite": 89871537
  },
  "days": [
-  {
-   "day": "2026-12-01",
-   "GPT": 11126575,
-   "Claude": 102695273,
-   "DeepSeek": 113300074
-  },
   {
    "day": "2026-12-02",
    "GPT": 37767363,
@@ -189,23 +183,34 @@
    "DeepSeek": 55086428,
    "Claude": 86746957,
    "GPT": 25965739
+  },
+  {
+   "day": "2026-12-31",
+   "Claude": 116743683,
+   "DeepSeek": 22970301,
+   "GPT": 19114341
   }
  ],
  "models": [
   {
    "name": "Claude Opus 5.5",
    "family": "Claude",
-   "tokens": 2725950772
+   "tokens": 2669378982
   },
   {
    "name": "DeepSeek V4.1 Flash",
    "family": "DeepSeek",
-   "tokens": 1168517794
+   "tokens": 1078188021
   },
   {
    "name": "GPT-6.2 Sol",
    "family": "GPT",
-   "tokens": 359950676
+   "tokens": 374617908
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "family": "Claude",
+   "tokens": 256792388
   },
   {
    "name": "Claude Sonnet 5.5",
@@ -215,7 +220,7 @@
   {
    "name": "GPT-6.3 Astra",
    "family": "GPT",
-   "tokens": 220829996
+   "tokens": 225277105
   },
   {
    "name": "DeepSeek Flash",
@@ -223,19 +228,14 @@
    "tokens": 201630796
   },
   {
-   "name": "Claude Opus 5.6",
-   "family": "Claude",
-   "tokens": 186359461
-  },
-  {
    "name": "GPT-6.1 Sol",
    "family": "GPT",
-   "tokens": 86601817
+   "tokens": 75475242
   },
   {
    "name": "其余 5 个模型",
    "family": "",
-   "tokens": 33883934
+   "tokens": 34071207
   }
  ],
  "quotas": [
@@ -243,13 +243,13 @@
    "label": "ChatGPT Plus",
    "usedPercent": 13,
    "resetsAt": 1799200206000,
-   "updatedAt": 1798759162957
+   "updatedAt": 1798762782300
   },
   {
    "label": "ChatGPT Pro Lite",
    "usedPercent": 62,
    "resetsAt": 1799199658000,
-   "updatedAt": 1798759219338
+   "updatedAt": 1798762819315
   },
   {
    "label": "Claude Max 5x",
@@ -261,13 +261,13 @@
    "label": "Claude Pro",
    "usedPercent": 49,
    "resetsAt": 1798952400000,
-   "updatedAt": 1798759217958
+   "updatedAt": 1798762817965
   },
   {
    "label": "Claude Pro",
    "usedPercent": 16,
    "resetsAt": 1799125200000,
-   "updatedAt": 1798758998061
+   "updatedAt": 1798762597766
   }
  ]
 }
