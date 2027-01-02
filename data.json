@@ -1,21 +1,15 @@
 {
- "updatedAt": 1798845622315,
- "lastDay": "2026-12-31",
+ "updatedAt": 1798849216617,
+ "lastDay": "2027-01-01",
  "partial": false,
  "totals": {
-  "total": 5151035531,
-  "input": 65569812,
-  "output": 26589032,
-  "cacheRead": 4969005150,
-  "cacheWrite": 89871537
+  "total": 4972311843,
+  "input": 64859293,
+  "output": 25954018,
+  "cacheRead": 4793244263,
+  "cacheWrite": 88254269
  },
  "days": [
-  {
-   "day": "2026-12-02",
-   "GPT": 37767363,
-   "Claude": 162220318,
-   "DeepSeek": 25924268
-  },
   {
    "day": "2026-12-03",
    "Claude": 67898190,
@@ -189,38 +183,39 @@
    "Claude": 116743683,
    "DeepSeek": 22970301,
    "GPT": 19114341
+  },
+  {
+   "day": "2027-01-01",
+   "Claude": 5656357,
+   "DeepSeek": 16952284,
+   "GPT": 24579620
   }
  ],
  "models": [
   {
    "name": "Claude Opus 5.5",
    "family": "Claude",
-   "tokens": 2669378982
+   "tokens": 2646130769
   },
   {
    "name": "DeepSeek V4.1 Flash",
    "family": "DeepSeek",
-   "tokens": 1078188021
+   "tokens": 1069216037
   },
   {
    "name": "GPT-6.2 Sol",
    "family": "GPT",
-   "tokens": 374617908
+   "tokens": 395561321
   },
   {
    "name": "Claude Opus 5.6",
    "family": "Claude",
-   "tokens": 256792388
-  },
-  {
-   "name": "Claude Sonnet 5.5",
-   "family": "Claude",
-   "tokens": 235603882
+   "tokens": 257610368
   },
   {
    "name": "GPT-6.3 Astra",
    "family": "GPT",
-   "tokens": 225277105
+   "tokens": 228913312
   },
   {
    "name": "DeepSeek Flash",
@@ -228,28 +223,33 @@
    "tokens": 201630796
   },
   {
+   "name": "Claude Sonnet 5.5",
+   "family": "Claude",
+   "tokens": 101476836
+  },
+  {
    "name": "GPT-6.1 Sol",
    "family": "GPT",
-   "tokens": 75475242
+   "tokens": 37707879
   },
   {
    "name": "其余 5 个模型",
    "family": "",
-   "tokens": 34071207
+   "tokens": 34064525
   }
  ],
  "quotas": [
   {
    "label": "ChatGPT Plus",
-   "usedPercent": 4,
+   "usedPercent": 5,
    "resetsAt": 1799375444000,
-   "updatedAt": 1798845596753
+   "updatedAt": 1798849212269
   },
   {
    "label": "ChatGPT Pro Lite",
    "usedPercent": 4,
    "resetsAt": 1799376335000,
-   "updatedAt": 1798845619574
+   "updatedAt": 1798849213282
   },
   {
    "label": "Claude Max 5x",
@@ -261,13 +261,13 @@
    "label": "Claude Pro",
    "usedPercent": 53,
    "resetsAt": 1798952400000,
-   "updatedAt": 1798845596613
+   "updatedAt": 1798849212797
   },
   {
    "label": "Claude Pro",
    "usedPercent": 17,
    "resetsAt": 1799125200000,
-   "updatedAt": 1798845461784
+   "updatedAt": 1798849181929
   }
  ]
 }
